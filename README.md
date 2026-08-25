@@ -1,16 +1,17 @@
 # Dotfiles
 
-A living Ghostty, Tmux, Zsh, and Neovim setup for macOS and Linux.
+A Quarto-centric Ghostty, Tmux, Zsh, and Neovim setup for macOS and Linux for data scientists, machine learning scientists, statisticians and bioinformaticians.
 
-This is a daily driver, not a frozen rice. Configs move as the workflow does: prompt, palette, status bar, editor, and the glue between them. The screenshots below are a snapshot of how it looks and feels right now. Expect them to lag the files. That is the point.
-
+This is a daily driver, not a frozen rice. The screenshots below are a snapshot of how it looked at a certain point in time, so expect them to lag the files.
 This repo does not install software. Clone it, symlink it, and bring your own tools.
 
-## Color palette semantics
+# Features
 
-One palette across Ghostty, Tmux, and Neovim. Syntax colors are there to separate meaning, not to decorate.
+## Resource monitoring
 
-![Color palette semantics](https://github.com/user-attachments/assets/77636367-7641-473b-a834-9b9b41578dfe)
+Tmux keeps RAM, swap, per-core CPU, and load in the status bar. Badge backgrounds darken as the machine is pushed harder.
+
+![Resource monitoring](https://github.com/user-attachments/assets/51616a18-02d9-4f25-9a14-0ad14b801e5e)
 
 ## Transient prompts
 
@@ -36,29 +37,11 @@ Vim motions on the command line. `Esc` or `jk` enters command mode. Insert / nor
 
 ![Zsh vi mode](https://github.com/user-attachments/assets/4609b272-2a90-47d6-b855-de8eeb5f711a)
 
-**Shell extras**
+## Color palette semantics
 
-| Command | What it does |
-| --- | --- |
-| `ghosttyconfig` | Open the Ghostty config in Neovim |
-| `darkacademia` | Play a dark-academia playlist in mpv (audio only) |
-| `nf` | Fuzzy-find files and open the selection in Neovim |
-| `y` | Open yazi, then `cd` into the last directory you left it in |
-| `cld` | Page the newest file in `~/Downloads` with bat |
-| `ls` | eza: git status, icons, sizes, directories first |
-| `cat` | bat |
-| `cd` | zoxide |
-| `python` | `python3` |
+One palette across Ghostty, Tmux, and Neovim. Syntax colors are there to separate meaning, not to decorate.
 
-`less` is numbered, no-wrap, with horizontal scroll. `more` is the same thing.
-
-## Resource monitoring
-
-Tmux keeps RAM, swap, per-core CPU, and load in the status bar. Badge backgrounds darken as the machine is pushed harder.
-
-![Resource monitoring](https://github.com/user-attachments/assets/51616a18-02d9-4f25-9a14-0ad14b801e5e)
-
-Splits are `|` and `-`. Resize with hjkl. Pane movement is vim-aware. Resurrect / continuum restore sessions. Graphics passthrough is on so image.nvim works inside Tmux.
+![Color palette semantics](https://github.com/user-attachments/assets/77636367-7641-473b-a834-9b9b41578dfe)
 
 ## Relative line numbering, 80th column, auto `zz`
 
@@ -78,13 +61,35 @@ Jump by character. `s`, type the target, type the label. Built for keeping momen
 
 ![Quarto-centric](https://github.com/user-attachments/assets/dc1df5c0-798e-4a60-a382-92e25e4771a2)
 
-lazy.nvim bootstraps on first launch. Oil, Telescope, lazygit, Mason, LSP, DAP, Molten for notebooks, VimTeX with zathura. Deletes (`d` / `c` / `x`) stay off the clipboard. nvim-treesitter tracks `main`, which needs Neovim 0.12+.
-
 ## BioSyntax, regional composition
 
 [bioSyntax](https://biosyntax.org) is installed and ported from Vim. Sequence, variant, and alignment formats are highlighted in the pager and in Neovim — useful for inspecting regional composition, among other things.
 
 ![BioSyntax regional composition](https://github.com/user-attachments/assets/20adffb4-50ac-4a8d-9979-fe5c295c57a4)
+
+## AI agents, Vim motions
+
+An agent lives in the pane next to the buffer. `Ctrl-h` / `j` / `k` / `l` moves between them. Watch it think without leaving the editor. Claude Code, Codex, Antigravity, Grok Build, and similar harnesses speak Vim motions, so the switch from Neovim does not reset your hands.
+
+![AI agents, Vim motions](https://github.com/user-attachments/assets/69da8396-ff62-4cab-a59c-400ad7add604)
+
+**Shell extras**
+
+| Command | What it does |
+| --- | --- |
+| `darkacademia` | Play a dark-academia playlist in mpv (audio only) |
+| `nf` | Fuzzy-find files and open the selection in Neovim |
+| `y` | Open yazi, then `cd` into the last directory you left it in |
+| `cld` | Page the newest file in `~/Downloads` with bat |
+| `ls` | eza: git status, icons, sizes, directories first |
+| `cat` | bat |
+| `cd` | zoxide |
+
+`less` is numbered, no-wrap, with horizontal scroll. `more` is the same thing.
+
+Splits are `|` and `-`. Resize with hjkl. Pane movement is vim-aware. Resurrect / continuum restore sessions. Graphics passthrough is on so image.nvim works inside Tmux.
+
+lazy.nvim bootstraps on first launch. Oil, Telescope, lazygit, Mason, LSP, DAP, Molten for notebooks, VimTeX with zathura. Deletes (`d` / `c` / `x`) stay off the clipboard. nvim-treesitter tracks `main`, which needs Neovim 0.12+.
 
 ```bash
 samtools view -h aligned_hits.bam | sam-less
@@ -103,12 +108,6 @@ samtools view -h aligned_hits.bam | sam-less
 | `flagstat-less` | samtools flagstat |
 
 No enable-file. Install [source-highlight](https://www.gnu.org/software/src-highlite/) and the bioSyntax language files. Neovim also loads `bioSyntax-vim` and `bioinformatics.nvim`. Snakemake (`Snakefile`, `*.smk`) and Quarto (`*.qmd`) are recognized as filetypes.
-
-## AI agents, Vim motions
-
-An agent lives in the pane next to the buffer. `Ctrl-h` / `j` / `k` / `l` moves between them. Watch it think without leaving the editor. Claude Code, Codex, Antigravity, Grok Build, and similar harnesses speak Vim motions, so the switch from Neovim does not reset your hands.
-
-![AI agents, Vim motions](https://github.com/user-attachments/assets/69da8396-ff62-4cab-a59c-400ad7add604)
 
 ## Layout
 
@@ -153,5 +152,3 @@ Mason auto-installs `stylua`, `flake8`, and `shellcheck`. Language servers liste
 For Molten / image.nvim: `pip install pynvim jupyter_client ipykernel`.
 
 Skip `p10k configure` unless you want a different prompt — `.p10k.zsh` is already here.
-
-The setup will keep changing. If a screenshot and a file disagree, the file is the source of truth.
