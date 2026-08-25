@@ -1,37 +1,35 @@
-# Dotfiles
-
-A Quarto-centric Ghostty, Tmux, Zsh, and Neovim setup for macOS and Linux for data scientists, machine learning scientists, statisticians and bioinformaticians.
+A Quarto-centric setup with Ghostty, Tmux, Zsh, and Neovim for macOS and Linux, tailored for data scientists, machine learning scientists, statisticians and bioinformaticians.
 
 This is a daily driver, not a frozen rice. The screenshots below are a snapshot of how it looked at a certain point in time, so expect them to lag the files.
 This repo does not install software. Clone it, symlink it, and bring your own tools.
 
 # Features
 
-## Resource monitoring
+## Resource Monitoring
 
 Tmux keeps RAM, swap, per-core CPU, and load in the status bar. Badge backgrounds darken as the machine is pushed harder.
 
 ![Resource monitoring](https://github.com/user-attachments/assets/51616a18-02d9-4f25-9a14-0ad14b801e5e)
 
-## Transient prompts
+## Transient Prompts
 
 After a command runs, the prompt collapses. History is easier to copy, and the screen stays short.
 
 ![Transient prompts](https://github.com/user-attachments/assets/5114edbb-d210-4998-b4e1-8ef817f41c49)
 
-## Command execution time and git status tracking
+## Command Execution Time and Git Status Tracking
 
 The prompt reports git state and how long the last command took, in milliseconds.
 
 ![Command execution time and git status tracking](https://github.com/user-attachments/assets/b240c2db-4b28-45cb-8e20-7c1b631765b7)
 
-## Zoxide and tab title
+## Zoxide and Tab Title
 
 `cd` is zoxide, so jumps across distant directories stay short. The Ghostty / Tmux tab title follows the working directory of the pane that has focus.
 
 ![Zoxide and tab title](https://github.com/user-attachments/assets/b76eebdf-6029-444d-ac35-0f2e795070f2)
 
-## Zsh vi mode
+## Zsh Vi Mode
 
 Vim motions on the command line. `Esc` or `jk` enters command mode. Insert / normal / visual show up as a mode badge on the prompt.
 
@@ -49,23 +47,17 @@ Relative numbers for motions. A column at 80 to discourage wrap and long lines. 
 
 ![Relative line numbering, 80th vertical column, auto zz](https://github.com/user-attachments/assets/f966ce7b-ca4a-42c9-86a1-821b80034697)
 
-## flash.nvim
+## Neovim Navigation
 
-Jump by character. `s`, type the target, type the label. Built for keeping momentum.
+Jump by character using flash.nvim. `s`, type the target, type the label. Built for keeping momentum.
 
 ![flash.nvim](https://github.com/user-attachments/assets/8ff29e72-b992-4145-b64f-9019d1096cd7)
 
-## Quarto-centric
+## Quarto-centric Setup
 
 `.qmd` files with syntax highlighting for inline and fenced code (Python, R, Julia, JS, and the rest of the stack). Websites, blogs, books, and analyses stay in the terminal: Neovim + Quarto, without a heavy IDE.
 
 ![Quarto-centric](https://github.com/user-attachments/assets/dc1df5c0-798e-4a60-a382-92e25e4771a2)
-
-## BioSyntax, regional composition
-
-[bioSyntax](https://biosyntax.org) is installed and ported from Vim. Sequence, variant, and alignment formats are highlighted in the pager and in Neovim — useful for inspecting regional composition, among other things.
-
-![BioSyntax regional composition](https://github.com/user-attachments/assets/20adffb4-50ac-4a8d-9979-fe5c295c57a4)
 
 ## AI agents, Vim motions
 
@@ -73,7 +65,13 @@ An agent lives in the pane next to the buffer. `Ctrl-h` / `j` / `k` / `l` moves 
 
 ![AI agents, Vim motions](https://github.com/user-attachments/assets/69da8396-ff62-4cab-a59c-400ad7add604)
 
-**Shell extras**
+## BioSyntax, regional composition
+
+[bioSyntax](https://biosyntax.org) is ported from Vim. Sequence, variant, and alignment formats are highlighted in the pager and in Neovim — useful for inspecting regional composition, among other things. You'll have to install bioSyntax manually for Vim from source, this only takes care of the Vim-to-Neovim link.
+
+![BioSyntax regional composition](https://github.com/user-attachments/assets/20adffb4-50ac-4a8d-9979-fe5c295c57a4)
+
+## Shell extras
 
 | Command | What it does |
 | --- | --- |
@@ -87,42 +85,12 @@ An agent lives in the pane next to the buffer. `Ctrl-h` / `j` / `k` / `l` moves 
 
 `less` is numbered, no-wrap, with horizontal scroll. `more` is the same thing.
 
-Splits are `|` and `-`. Resize with hjkl. Pane movement is vim-aware. Resurrect / continuum restore sessions. Graphics passthrough is on so image.nvim works inside Tmux.
-
+Splits are `|` and `-` after leader key Ctrl+b. Pane movement is vim-aware and done with Ctrl+hjkl. 
 lazy.nvim bootstraps on first launch. Oil, Telescope, lazygit, Mason, LSP, DAP, Molten for notebooks, VimTeX with zathura. Deletes (`d` / `c` / `x`) stay off the clipboard. nvim-treesitter tracks `main`, which needs Neovim 0.12+.
-
-```bash
-samtools view -h aligned_hits.bam | sam-less
-```
-
-| Alias | Format |
-| --- | --- |
-| `sam-less` / `bam-less` | SAM / BAM |
-| `vcf-less` | VCF |
-| `fa-less` / `fq-less` | FASTA / FASTQ |
-| `gtf-less` | GTF |
-| `bed-less` | BED |
-| `pdb-less` | PDB |
-| `clustal-less` | Clustal |
-| `fai-less` | FASTA index |
-| `flagstat-less` | samtools flagstat |
 
 No enable-file. Install [source-highlight](https://www.gnu.org/software/src-highlite/) and the bioSyntax language files. Neovim also loads `bioSyntax-vim` and `bioinformatics.nvim`. Snakemake (`Snakefile`, `*.smk`) and Quarto (`*.qmd`) are recognized as filetypes.
 
-## Layout
-
-```
-.zshrc
-.p10k.zsh
-.tmux.conf
-.tmux/status_monitor.sh   # Tmux status-bar resource monitor
-.config/nvim/             # Neovim (lazy.nvim)
-.config/ghostty/          # palette, Monaspace, shader
-install.sh                # symlinks only
-LICENSE
-```
-
-## Install
+# Install
 
 ```bash
 git clone https://github.com/ammaraldawood/dotfiles.git ~/dotfiles
@@ -132,7 +100,7 @@ cd ~/dotfiles
 
 `install.sh` is Zsh. It links these files into `$HOME` and `${XDG_CONFIG_HOME:-$HOME/.config}`. On macOS it also links Ghostty into `~/Library/Application Support/com.mitchellh.ghostty`. Existing real files are moved to `*.bak`. Windows is not supported.
 
-## What you install
+# What you install
 
 Whatever the configs call, for example:
 
