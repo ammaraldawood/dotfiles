@@ -167,3 +167,17 @@ _comp_options+=(globdots)
 zstyle ':completion:*' special-dirs false
 
 export KEYTIMEOUT=10
+
+# Centralized AWS S3 Local Vault Mount
+s3-mount() {
+  rclone nfsmount s3-supercomputer:ammar-aldawood-supercomputer-vault "$HOME/aws/vault" \
+    --vfs-cache-mode full --vfs-cache-max-size 10G --daemon
+}
+s3-unmount() {
+  umount -f "$HOME/aws/vault" 2>/dev/null
+  umount -f "$HOME/aws/vault" 2>/dev/null
+  umount -f "$HOME/s3-vault" 2>/dev/null
+  local pids
+  pids=$(ps -axo pid=,command= | awk '/[r]clone nfsmount s3-supercomputer:ammar-aldawood-supercomputer-vault/{print $1}')
+  [[ -n $pids ]] && kill ${=pids}
+}

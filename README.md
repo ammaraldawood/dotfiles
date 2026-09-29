@@ -1,3 +1,5 @@
+**If you want this daily driver,** [star the repo](https://github.com/ammaraldawood/dotfiles) to keep the Ghostty, Tmux, and Neovim setup in your list. [Fork it](https://github.com/ammaraldawood/dotfiles/fork) and change the keymap, palette, or status bar instead of copying pieces out by hand. Watch the repo if you want those later changes. The screenshots are a snapshot, and the files move.
+
 A Quarto-centric setup with Ghostty, Tmux, Zsh, and Neovim for macOS and Linux, tailored for data scientists, machine learning scientists, statisticians and bioinformaticians.
 
 This is a daily driver, not a frozen rice. The screenshots below are a snapshot of how it looked at a certain point in time, so expect them to lag the files.
@@ -35,13 +37,13 @@ Vim motions on the command line. `Esc` or `jk` enters command mode. Insert / nor
 
 ![Zsh vi mode](https://github.com/user-attachments/assets/4609b272-2a90-47d6-b855-de8eeb5f711a)
 
-## Color palette semantics
+## Color Palette Semantics
 
 One palette across Ghostty, Tmux, and Neovim. Syntax colors are there to separate meaning, not to decorate.
 
 ![Color palette semantics](https://github.com/user-attachments/assets/77636367-7641-473b-a834-9b9b41578dfe)
 
-## Relative line numbering, 80th column, auto `zz`
+## Relative Line Numbering, 80th Column, Auto `zz`
 
 Relative numbers for motions. A column at 80 to discourage wrap and long lines. `Ctrl-d` / `Ctrl-u` (and the other jumps) end with `zz` so the cursor stays centered.
 
@@ -59,13 +61,13 @@ Jump by character using flash.nvim. `s`, type the target, type the label. Built 
 
 ![Quarto-centric](https://github.com/user-attachments/assets/dc1df5c0-798e-4a60-a382-92e25e4771a2)
 
-## AI agents, Vim motions
+## AI Agents, Vim Motions
 
 An agent lives in the pane next to the buffer. `Ctrl-h` / `j` / `k` / `l` moves between them. Watch it think without leaving the editor. Claude Code, Codex, Antigravity, Grok Build, and similar harnesses speak Vim motions, so the switch from Neovim does not reset your hands.
 
 ![AI agents, Vim motions](https://github.com/user-attachments/assets/69da8396-ff62-4cab-a59c-400ad7add604)
 
-## BioSyntax, regional composition
+## BioSyntax
 
 [bioSyntax](https://biosyntax.org) is ported from Vim. Sequence, variant, and alignment formats are highlighted in the pager and in Neovim — useful for inspecting regional composition, among other things. You'll have to install bioSyntax manually for Vim from source, this only takes care of the Vim-to-Neovim link.
 
