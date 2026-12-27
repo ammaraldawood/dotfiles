@@ -5,13 +5,12 @@
 *~
 *.swp
 *.swo
-
-# Ignore potential local/backup files
 *.bak
-.zshrc.bak*
+*.bak*
 
-# Neovim logs
-.config/nvim/nvim.log
+# Logs and installer packages
+*.log
+*.pkg
 
 # README gallery lives on GitHub attachments, not in the clone
 screenshots/

@@ -34,7 +34,7 @@ return {
 		vim.api.nvim_create_autocmd("FileType", {
 			callback = function(ev)
 				local ok = pcall(vim.treesitter.start, ev.buf)
-				if ok then
+				if vim.bo[ev.buf].filetype ~= "lua" then
 					vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
 				end
 			end,

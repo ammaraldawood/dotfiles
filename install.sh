@@ -13,7 +13,7 @@ create_symlink() {
     mv "$dest" "${dest}.bak"
   fi
   ln -sfn "$src" "$dest"
-  echo "ok symlink $dest"
+  echo "ok symlink: $dest -> $src"
 }
 
 if [[ "${1:-}" == --self-test ]]; then
@@ -22,10 +22,10 @@ if [[ "${1:-}" == --self-test ]]; then
   echo src >"$tmp/src"
   mkdir -p "$tmp/home"
   create_symlink "$tmp/src" "$tmp/home/link"
-  [[ -L "$tmp/home/link" ]] || { echo "fail: link"; exit 1 }
+  [[ -L "$tmp/home/link" ]] || { echo "fail: link"; exit 1; }
   echo real >"$tmp/home/real"
   create_symlink "$tmp/src" "$tmp/home/real"
-  [[ -f "$tmp/home/real.bak" ]] || { echo "fail: bak"; exit 1 }
+  [[ -f "$tmp/home/real.bak" ]] || { echo "fail: bak"; exit 1; }
   echo "self-test ok"
   exit 0
 fi
@@ -36,25 +36,17 @@ case "$(uname -s)" in
 esac
 
 # ==============================================================================
-# Core Symlinks
+# Core Symlinks (pointing HOME -> dotfiles)
 # ==============================================================================
 create_symlink "$DOTFILES/.zshrc" "$HOME/.zshrc"
-create_symlink "$DOTFILES/.tmux.conf" "$HOME/.tmux.conf"
 create_symlink "$DOTFILES/.p10k.zsh" "$HOME/.p10k.zsh"
-create_symlink "$DOTFILES/.tmux/status_monitor.sh" "$HOME/.tmux/status_monitor.sh"
+create_symlink "$DOTFILES/.hushlogin" "$HOME/.hushlogin"
 
-# Config directories (Neovim, Ghostty, etc. inside .config)
+# Config directories (Neovim, Rex, etc. inside .config)
 if [[ -d "$DOTFILES/.config" ]]; then
   for conf in "$DOTFILES/.config"/*(N); do
     create_symlink "$conf" "$CONFIG_HOME/${conf:t}"
   done
 fi
 
-# Ghostty on macOS also reads Application Support.
-if [[ "$(uname -s)" == Darwin ]]; then
-  if [[ -d "$DOTFILES/.config/ghostty" ]]; then
-    create_symlink "$DOTFILES/.config/ghostty" "$HOME/Library/Application Support/com.mitchellh.ghostty"
-  fi
-fi
-
-echo "Done. Core dotfiles successfully symlinked."
+echo "Done. All dotfiles successfully symlinked from $DOTFILES to $HOME."

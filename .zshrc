@@ -63,11 +63,17 @@ unfunction _dotfiles_source_first
 
 [[ -r "$ZSH/oh-my-zsh.sh" ]] && source "$ZSH/oh-my-zsh.sh"
 
+# Switch main keymap to viins after oh-my-zsh (whose lib/key-bindings.zsh sets bindkey -e)
+# so downstream tool inits (fzf, atuin) bind against vi mode.
+bindkey -v
+
 # ==============================================================================
 # Aliases & Functions
 # ==============================================================================
 if command -v eza >/dev/null 2>&1; then
-  alias ls='eza -la --no-user --git --git-repos --header --total-size --links --context --mounts --group-directories-first --icons --time-style=relative -S --binary'
+  alias ls='eza -la --no-user --git --git-repos --header --links --context --mounts --group-directories-first --icons --time-style=relative -S --binary'
+  # --total-size recursively walks every subdirectory (du-like); opt-in only, it takes ~47s in ~
+  alias lsz='ls --total-size'
 fi
 if command -v bat >/dev/null 2>&1; then
   alias cat="bat"
@@ -76,6 +82,9 @@ alias python="python3"
 alias ghosttyconfig='nvim "${XDG_CONFIG_HOME:-$HOME/.config}/ghostty/config"'
 alias nf='fzf -m --preview="bat --color=always {}" --bind "enter:become(nvim {+})"'
 alias darkacademia='echo "✒️ 🕰️ 🕯️ Musica est umbra mentis quaerentis" && mpv --no-video --ytdl-format=bestaudio --ytdl-raw-options=extractor-args="youtube:player_client=web_embedded" "https://youtube.com/playlist?list=PLyAYx1J3XKOSQpSCEVtjWkRMP1l0N9EpD&si=fQbuUmigHK5V216s"'
+alias clear="printf '\033[H\033[2J'"
+alias lb='/Applications/Ladybird.app/Contents/MacOS/Ladybird --headless=terminal'
+alias tb='terminal-browser'
 
 cld() {
   bat ~/Downloads/*(om[1])
@@ -149,24 +158,9 @@ alias flagstat-less='source-highlight -f esc --lang-def=flagstat.lang --outlang-
 export SDKMAN_DIR="$HOME/.sdkman"
 [[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
 
-
-# Zsh Vi Mode
-bindkey -v
-bindkey -A viins main
-
-# jk → Escape / command mode
-bindkey -M viins 'jk' vi-cmd-mode
-
-# zsh-autosuggestions
-bindkey -M viins '^F' autosuggest-accept
-
-bindkey -M viins '^U' backward-kill-line
-
 # Show hidden files in completion, but hide . and ..
 _comp_options+=(globdots)
 zstyle ':completion:*' special-dirs false
-
-export KEYTIMEOUT=10
 
 # Centralized AWS S3 Local Vault Mount
 s3-mount() {
@@ -192,3 +186,40 @@ export PATH="$HOME/.okc/bin:$PATH"  # okc
 alias fd="fd -u"
 
 alias lg="lazygit"
+
+# History configuration
+setopt no_bang_hist
+
+. "$HOME/.atuin/bin/env"
+
+eval "$(atuin init zsh)"
+
+# ==============================================================================
+# Vi Mode & Kitty Keyboard Protocol Safety
+# ==============================================================================
+# 200ms chord window (matches AlwaysOn's 220ms `jk` escape window while keeping Esc snappy).
+export KEYTIMEOUT=20
+
+bindkey -v
+bindkey -M viins '^F' autosuggest-accept
+bindkey -M viins '^U' backward-kill-line
+bindkey -M viins '^H' backward-delete-char
+bindkey -M viins 'jk' vi-cmd-mode
+
+# Handle Kitty Keyboard Protocol (CSI u) Ctrl+[ (\e[91;5u) and Esc (\e[27u) cleanly
+# so pane switches from Kitty-enabled TUIs (Neovim/CLI agents) never type literal `1;5u`.
+bindkey -M viins  '^[[91;5u' vi-cmd-mode
+bindkey -M viins  '^[[27u'   vi-cmd-mode
+bindkey -M vicmd  '^[[91;5u' vi-cmd-mode
+bindkey -M vicmd  '^[[27u'   vi-cmd-mode
+bindkey -M viopp  '^[[91;5u' vi-cmd-mode
+bindkey -M viopp  '^[[27u'   vi-cmd-mode
+bindkey -M visual '^[[91;5u' deactivate-region
+bindkey -M visual '^[[27u'   deactivate-region
+
+# Idempotently reset Kitty keyboard flags to 0 at every interactive prompt.
+_reset_kitty_keyboard_protocol() {
+  [[ -t 1 ]] && printf '\e[=0;1u'
+}
+autoload -Uz add-zsh-hook
+add-zsh-hook precmd _reset_kitty_keyboard_protocol

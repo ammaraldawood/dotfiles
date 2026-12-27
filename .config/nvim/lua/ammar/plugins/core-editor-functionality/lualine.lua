@@ -23,6 +23,18 @@ return {
 			magenta = "#cc33ff",
 		}
 
+		local function visual_mode_color()
+			local mode = vim.fn.mode(1)
+			local byte = string.byte(mode, 1)
+			local head = mode:sub(1, 1)
+			if byte == 22 or byte == 19 then
+				return { bg = colors.cyan, fg = colors.bg, gui = "bold" }
+			elseif head == "V" or head == "S" then
+				return { bg = colors.orange, fg = colors.bg, gui = "bold" }
+			end
+			return { bg = colors.magenta, fg = colors.bg, gui = "bold" }
+		end
+
 		local my_lualine_theme = {
 			normal = {
 				a = { bg = colors.blue, fg = colors.bg, gui = "bold" },
@@ -35,7 +47,7 @@ return {
 				c = { bg = colors.bg_light, fg = colors.fg },
 			},
 			visual = {
-				a = { bg = colors.magenta, fg = colors.bg, gui = "bold" },
+				a = visual_mode_color,
 				b = { bg = colors.bg_mid, fg = colors.fg },
 				c = { bg = colors.bg_light, fg = colors.fg },
 			},

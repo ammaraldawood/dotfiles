@@ -1,17 +1,30 @@
-**If you want this daily driver,** [star the repo](https://github.com/ammaraldawood/dotfiles) to keep the Ghostty, Tmux, and Neovim setup in your list. [Fork it](https://github.com/ammaraldawood/dotfiles/fork) and change the keymap, palette, or status bar instead of copying pieces out by hand. Watch the repo if you want those later changes. The screenshots are a snapshot, and the files move.
+**If you want this daily driver,** [star the repo](https://github.com/ammaraldawood/dotfiles) to keep the Rex and Neovim setup in your list. [Fork it](https://github.com/ammaraldawood/dotfiles/fork) and change the keymap, palette, or status bar instead of copying pieces out by hand. Watch the repo if you want those later changes. The screenshots are a snapshot, and the files move.
 
-A Quarto-centric setup with Ghostty, Tmux, Zsh, and Neovim for macOS and Linux, tailored for data scientists, machine learning scientists, statisticians and bioinformaticians.
+A Quarto-centric setup with Rex (from Superlogical), Zsh, and Neovim for macOS and Linux, tailored for data scientists, machine learning scientists, statisticians, and bioinformaticians.
 
 This is a daily driver, not a frozen rice. The screenshots below are a snapshot of how it looked at a certain point in time, so expect them to lag the files.
 This repo does not install software. Clone it, symlink it, and bring your own tools.
 
 # Features
 
-## Resource Monitoring
+## Rex Terminal Multiplexer
 
-Tmux keeps RAM, swap, per-core CPU, and load in the status bar. Badge backgrounds darken as the machine is pushed harder.
+[Rex](https://superlogical.org) replaces Ghostty and Tmux with native GPU acceleration and Lua-based configuration (`~/.config/rex/init.lua`):
 
-![Resource monitoring](https://github.com/user-attachments/assets/51616a18-02d9-4f25-9a14-0ad14b801e5e)
+- **Vim-Style Pane Navigation**: `Ctrl + h/j/k/l` moves focus across adjacent panes.
+- **Directional Splits**: `Ctrl + Shift + h/j/k/l` instantly creates a new pane in the specified direction.
+- **Tab Management**: `Alt + t` (new tab), `Alt + n` (next tab), `Alt + p` (previous tab).
+- **Zoom & Focus**: `Alt + z` toggles fullscreen zoom for the active pane.
+- **Interactive Resize Mode**: `Alt + r` enters modal pane resizing (use `h/j/k/l` for 10-unit adjustments, `Esc` to exit).
+
+## Streamlined Single-Line Prompt (.p10k.zsh)
+
+Configured for high density without visual clutter or terminal reflow artifacts:
+
+- **Left-Aligned Unified Status**: All essential elements (execution time, exit status, background jobs, tool/runtime environments, and git VCS status) live directly on the left.
+- **No Reflow Glitches**: Right prompt elements are disabled (`POWERLEVEL9K_RIGHT_PROMPT_ELEMENTS=()`), ensuring seamless terminal resizing in Rex.
+- **Clean Single-Line Style**: Multiline prefixes and frame characters (`╭─`, `├─`, `╰─`) are removed for maximum usable vertical space.
+- **Pre-Content Icons**: `POWERLEVEL9K_ICON_BEFORE_CONTENT=true` ensures clear glyph alignment across Meslo / Nerd Font symbols.
 
 ## Transient Prompts
 
@@ -25,11 +38,9 @@ The prompt reports git state and how long the last command took, in milliseconds
 
 ![Command execution time and git status tracking](https://github.com/user-attachments/assets/b240c2db-4b28-45cb-8e20-7c1b631765b7)
 
-## Zoxide and Tab Title
+## Zoxide and Smart Directory Navigation
 
-`cd` is zoxide, so jumps across distant directories stay short. The Ghostty / Tmux tab title follows the working directory of the pane that has focus.
-
-![Zoxide and tab title](https://github.com/user-attachments/assets/b76eebdf-6029-444d-ac35-0f2e795070f2)
+`cd` is zoxide, so jumps across distant directories stay short. Works smoothly across Rex tabs and panes.
 
 ## Zsh Vi Mode
 
@@ -39,9 +50,7 @@ Vim motions on the command line. `Esc` or `jk` enters command mode. Insert / nor
 
 ## Color Palette Semantics
 
-One palette across Ghostty, Tmux, and Neovim. Syntax colors are there to separate meaning, not to decorate.
-
-![Color palette semantics](https://github.com/user-attachments/assets/77636367-7641-473b-a834-9b9b41578dfe)
+One unified dark palette across Rex and Neovim (migrated directly from Ghostty). Syntax colors are there to separate semantic meaning, not to decorate.
 
 ## Relative Line Numbering, 80th Column, Auto `zz`
 
@@ -63,7 +72,7 @@ Jump by character using flash.nvim. `s`, type the target, type the label. Built 
 
 ## AI Agents, Vim Motions
 
-An agent lives in the pane next to the buffer. `Ctrl-h` / `j` / `k` / `l` moves between them. Watch it think without leaving the editor. Claude Code, Codex, Antigravity, Grok Build, and similar harnesses speak Vim motions, so the switch from Neovim does not reset your hands.
+An agent lives in the pane next to the buffer. `Ctrl-h` / `j` / `k` / `l` moves seamlessly between Rex panes. Watch it think without leaving the editor. Claude Code, Codex, Antigravity, Grok Build, and similar harnesses speak Vim motions, so the switch from Neovim does not reset your hands.
 
 ![AI agents, Vim motions](https://github.com/user-attachments/assets/69da8396-ff62-4cab-a59c-400ad7add604)
 
@@ -73,7 +82,7 @@ An agent lives in the pane next to the buffer. `Ctrl-h` / `j` / `k` / `l` moves 
 
 ![BioSyntax regional composition](https://github.com/user-attachments/assets/20adffb4-50ac-4a8d-9979-fe5c295c57a4)
 
-## Shell extras
+## Shell Extras
 
 | Command | What it does |
 | --- | --- |
@@ -87,7 +96,9 @@ An agent lives in the pane next to the buffer. `Ctrl-h` / `j` / `k` / `l` moves 
 
 `less` is numbered, no-wrap, with horizontal scroll. `more` is the same thing.
 
-Splits are `|` and `-` after leader key Ctrl+b. Pane movement is vim-aware and done with Ctrl+hjkl. 
+Panes in Rex are split using `Ctrl+Shift+h/j/k/l`. Pane focus movement is vim-aware with `Ctrl+h/j/k/l`. In Neovim, use `Ctrl+w h/j/k/l` for internal Neovim window splits.
+`~/.hushlogin` suppresses the default login banner for clean and instantaneous terminal startup.
+
 lazy.nvim bootstraps on first launch. Oil, Telescope, lazygit, Mason, LSP, DAP, Molten for notebooks, VimTeX with zathura. Deletes (`d` / `c` / `x`) stay off the clipboard. nvim-treesitter tracks `main`, which needs Neovim 0.12+.
 
 No enable-file. Install [source-highlight](https://www.gnu.org/software/src-highlite/) and the bioSyntax language files. Neovim also loads `bioSyntax-vim` and `bioinformatics.nvim`. Snakemake (`Snakefile`, `*.smk`) and Quarto (`*.qmd`) are recognized as filetypes.
@@ -95,18 +106,18 @@ No enable-file. Install [source-highlight](https://www.gnu.org/software/src-high
 # Install
 
 ```bash
-git clone https://github.com/ammaraldawood/dotfiles.git ~/dotfiles
-cd ~/dotfiles
+git clone https://github.com/ammaraldawood/dotfiles.git ~/github/dotfiles
+cd ~/github/dotfiles
 ./install.sh
 ```
 
-`install.sh` is Zsh. It links these files into `$HOME` and `${XDG_CONFIG_HOME:-$HOME/.config}`. On macOS it also links Ghostty into `~/Library/Application Support/com.mitchellh.ghostty`. Existing real files are moved to `*.bak`. Windows is not supported.
+`install.sh` is Zsh. It symlinks these files into `$HOME` and `${XDG_CONFIG_HOME:-$HOME/.config}` (`.zshrc`, `.p10k.zsh`, `.hushlogin`, `.config/nvim`, `.config/rex`). Existing real files are moved to `*.bak`. Windows is not supported.
 
 # What you install
 
 Whatever the configs call, for example:
 
-- Ghostty, Neovim 0.12+, Tmux, Zsh
+- Rex (from Superlogical), Neovim 0.12+, Zsh
 - Oh-My-Zsh!, Powerlevel10k, zsh-autosuggestions, zsh-syntax-highlighting (Homebrew or your distro / oh-my-zsh custom paths — `.zshrc` looks in both)
 - Monaspace Variable and a Nerd Font (Meslo LG is what the prompt expects)
 - eza, bat, fzf, zoxide, yazi, ripgrep, fd, lazygit, btop, mpv, yt-dlp
@@ -114,8 +125,6 @@ Whatever the configs call, for example:
 - ImageMagick (Molten / image.nvim)
 - source-highlight + bioSyntax language files (for the `*-less` aliases)
 - Linux clipboard for Neovim: `wl-clipboard` (Wayland) or `xclip` / `xsel` (X11)
-
-Tmux plugins (TPM, vim-tmux-navigator, resurrect, continuum) are declared in `.tmux.conf`. Clone TPM to `~/.tmux/plugins/tpm`, then prefix + `I`. `install.sh` links `status_monitor.sh` to `~/.tmux/status_monitor.sh`.
 
 Mason auto-installs `stylua`, `flake8`, and `shellcheck`. Language servers listed in `lspconfig.lua` (`lua_ls`, plus a few web ones) are enabled there — install the binaries yourself (Mason UI is fine).
 

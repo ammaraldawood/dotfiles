@@ -11,10 +11,12 @@ opt.shiftwidth = 4
 opt.softtabstop = 4
 opt.expandtab = true -- expand tab to spaces
 opt.autoindent = true -- copy indent from current line when starting new one
+opt.showtabline = 0 -- tabs strictly belong to Rex multiplexer, not Neovim
 
 opt.wrap = false
 opt.linebreak = false
 opt.colorcolumn = "80" -- Highlights column 80
+vim.opt.textwidth = 79
 
 -- search settings
 opt.ignorecase = true -- ignore case when searching
@@ -41,3 +43,6 @@ opt.swapfile = false
 
 opt.scrolloff = 999
 opt.sidescrolloff = 999
+
+-- In your options.lua / init.lua
+vim.opt.virtualedit = "all" -- or "all" to allow the cursor to go anywhere beyond EOL
