@@ -21,9 +21,10 @@ require("lazy").setup({
 	{ import = "ammar.plugins.navigation-and-search" },
 	{ import = "ammar.plugins.specific-and-niche-tools" },
 }, {
+	concurrency = 8,
 	checker = {
-		enabled = true,
-		notify = true,
+		enabled = false,
+		notify = false,
 	},
 	change_detection = {
 		notify = true,

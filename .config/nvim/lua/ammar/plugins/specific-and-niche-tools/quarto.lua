@@ -4,7 +4,6 @@ return {
 	dependencies = {
 		"jmbuhr/otter.nvim",
 		"nvim-treesitter/nvim-treesitter",
-		"benlubas/molten-nvim",
 	},
 	ft = { "quarto", "qmd" },
 	config = function()
@@ -22,15 +21,8 @@ return {
 				},
 			},
 			codeRunner = {
-				enabled = true,
-				default_method = "molten",
-				ft_runners = {
-					bash = "molten",
-					python = "molten",
-					r = "molten",
-					html = "molten",
-					css = "molten",
-				},
+				enabled = false,
+				default_method = nil,
 			},
 		})
 		local runner = require("quarto.runner")

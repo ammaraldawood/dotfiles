@@ -181,3 +181,14 @@ s3-unmount() {
   pids=$(ps -axo pid=,command= | awk '/[r]clone nfsmount s3-supercomputer:ammar-aldawood-supercomputer-vault/{print $1}')
   [[ -n $pids ]] && kill ${=pids}
 }
+
+glow_qmd() {
+  glow "$1"
+}
+alias qglow='glow_qmd'
+
+export PATH="$HOME/.okc/bin:$PATH"  # okc
+
+alias fd="fd -u"
+
+alias lg="lazygit"

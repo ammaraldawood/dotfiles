@@ -1,9 +1,0 @@
-return {
-  "m4xshen/hardtime.nvim",
-  lazy = false,
-  dependencies = { "MunifTanjim/nui.nvim" },
-  opts = {
-    notification = true,
-    timeout = 1000,
-  },
-}

@@ -5,6 +5,7 @@ mouse-hide-while-typing = true
 
 # macOS only; Ghostty ignores this on Linux
 macos-titlebar-style = tabs
+macos-option-as-alt = true
 
 # ==============================================================================
 # Custom Color Palette
